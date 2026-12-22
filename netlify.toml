@@ -1,3 +1,7 @@
+# react-router 7 needs Node 20 or later
+[build.environment]
+  NODE_VERSION = "22"
+
 # Ensure PDF is served with correct Content-Type (avoids blank page in browser)
 [[headers]]
   for = "/*.pdf"

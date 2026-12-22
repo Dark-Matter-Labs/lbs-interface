@@ -1,5 +1,5 @@
 import { Suspense, lazy } from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route } from "react-router";
 
 const Home = lazy(() => import("./pages/Home"));
 const Methode = lazy(() => import("./pages/Methode"));

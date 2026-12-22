@@ -14,28 +14,10 @@ const METHODOLOGY_PDF_URL = "/Methodology.pdf";
 export default function Methode() {
   const { t } = useTranslation();
 
-  const faqs = [
-    {
-      question: t(`method.faq_1`),
-      answer: t(`method.faq_a_1`),
-    },
-    {
-      question: t(`method.faq_2`),
-      answer: t(`method.faq_a_2`),
-    },
-    {
-      question: t(`method.faq_3`),
-      answer: t(`method.faq_a_3`),
-    },
-    {
-      question: t(`method.faq_4`),
-      answer: t(`method.faq_a_4`),
-    },
-    {
-      question: t(`method.faq_5`),
-      answer: t(`method.faq_a_5`),
-    },
-  ];
+  const faqs = [1, 2, 3, 4, 5].map((n) => ({
+    question: t(`method.faq_${n}`),
+    answer: t(`method.faq_a_${n}`),
+  }));
 
   return (
     <div className="bg-gray-200">
@@ -50,21 +32,14 @@ export default function Methode() {
             <p className="book-intro-sm  pt-10 pb-4">
               {t(`method.intro_para`)}
             </p>
-            <button
-              type="button"
-              className="bold-intro-sm  rounded-full bg-green-600 my-4 py-2 px-4 text-white-200 shadow-sm hover:bg-dark-wood-700 "
+            <a
+              href={METHODOLOGY_PDF_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block bold-intro-sm rounded-full bg-green-600 my-4 py-2 px-4 text-white-200 shadow-sm hover:bg-dark-wood-700"
             >
-              <a href={METHODOLOGY_PDF_URL} target="_blank" rel="noopener noreferrer">
-                {t(`method.button_tech`)}
-              </a>
-            </button>
-            <br />
-            {/* <button
-              type="button"
-              className="bold-intro-sm  rounded-full bg-green-600 my-4 py-2 px-4 text-white-200 shadow-sm hover:bg-dark-wood-700 "
-            >
-              {t(`method.button_paper`)}
-            </button> */}
+              {t(`method.button_tech`)}
+            </a>
           </div>
           <div className="border border-green-500 rounded-[10px] px-8 bg-white-300">
             <p className="book-intro-sm pt-10 pb-4">

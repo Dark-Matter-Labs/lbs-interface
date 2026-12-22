@@ -19,13 +19,9 @@ export default function Wirkung() {
             href="https://run.gus.earth/project/428/b39877962d1f134fa65f76c071a6749f1ba03a52/"
             target="_blank"
             rel="noopener noreferrer"
+            className="inline-block bold-intro-sm rounded-full bg-dark-wood-800 my-4 py-2 px-12 text-white-200 shadow-sm hover:bg-dark-wood-700"
           >
-            <button
-              type="button"
-              className="bold-intro-sm inline-flex justify-center rounded-full bg-dark-wood-800 my-4 py-2 px-12 text-white-200 shadow-sm hover:bg-dark-wood-700 "
-            >
-              GUS website
-            </button>
+            GUS website
           </a>
         </div>
       </div>

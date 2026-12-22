@@ -1,0 +1,18 @@
+/* Imported after the Mapbox stylesheets, so these rules override them. */
+
+.mapboxgl-ctrl-geocoder--input {
+  padding-left: 26px !important;
+  border-radius: 13.3px !important;
+}
+
+.mapboxgl-ctrl-top-right {
+  z-index: 99;
+}
+
+.mapboxgl-ctrl-group {
+  border-radius: 13.3px !important;
+}
+
+.mapboxgl-ctrl-geocoder--collapsed {
+  border-radius: 20px !important;
+}

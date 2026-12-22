@@ -18,7 +18,7 @@ export default function InfoSlideOver({ label }) {
       >
         <span className="sr-only">Open ToolTip</span>
 
-        <img className="inline-block h-6 w-6" src={infoImage} />
+        <img className="inline-block h-6 w-6" src={infoImage} alt="" />
       </button>
       <Dialog open={open} onClose={setOpen} className="relative z-10">
         <DialogBackdrop
@@ -48,10 +48,6 @@ export default function InfoSlideOver({ label }) {
                   <p className="book-intro-md text-dark-wood-800">
                     {t(`slide_over.${label}`)}
                   </p>
-                  <div className="absolute inset-0 py-6 px-4 sm:px-6">
-                    <div className="h-full" aria-hidden="true" />
-                  </div>
-                  {/* /End replace */}
                 </div>
               </div>
             </DialogPanel>

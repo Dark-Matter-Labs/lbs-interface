@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
 import { Disclosure } from "@headlessui/react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import LangSwitcher from "./LangSwitcher";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import classNames from "../lib/classNames";

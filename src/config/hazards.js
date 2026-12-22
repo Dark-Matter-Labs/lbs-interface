@@ -245,12 +245,12 @@ export const OVERALL_STATS = [
   {
     label: "state_trees",
     description: "info_state_tree_number",
-    field: "tree_municipal",
+    field: "tree_state",
   },
   {
     label: "city_trees",
     description: "info_city_tree_number",
-    field: "tree_state",
+    field: "tree_municipal",
   },
   {
     label: "critical_infra",
@@ -270,14 +270,14 @@ export const OVERALL_SCORES = [
   { label: "A_risk_score", affects: "trees", field: "A_risk_score" },
   { label: "B_risk_score", affects: "health", field: "B_risk_score" },
   { label: "C_risk_score", affects: "health", field: "C_risk_score" },
-  { label: "D_risk_score", affects: "transport", field: "D_risk_score" },
-  { label: "D_risk_score", affects: "built", field: "E_risk_score" },
+  { label: "D_risk_score", affects: "built", field: "D_risk_score" },
+  { label: "D_risk_score", affects: "transport", field: "E_risk_score" },
 ];
 
 export const OVERALL_RADAR = [
   { label: "spider_summary_heat", field: "B_risk_score" },
   { label: "spider_summary_drought", field: "A_risk_score" },
-  { label: "spider_summary_flood_transport", field: "D_risk_score" },
-  { label: "spider_summary_flood_built", field: "E_risk_score" },
+  { label: "spider_summary_flood_transport", field: "E_risk_score" },
+  { label: "spider_summary_flood_built", field: "D_risk_score" },
   { label: "spider_summary_air", field: "C_risk_score" },
 ];

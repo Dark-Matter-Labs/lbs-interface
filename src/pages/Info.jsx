@@ -16,8 +16,8 @@ export default function Info() {
         <div className="border border-dark-wood-800 rounded-[50px] px-8 py-10 mt-10 bg-white">
           <h3>{t(`info.title`)}</h3>
           <div className="flex my-10">
-            <img className="mr-8" src={STlogo} />
-            <img src={Dmlogo} />
+            <img className="mr-8" src={STlogo} alt="Stuttgart" />
+            <img src={Dmlogo} alt="Dark Matter Labs" />
           </div>
           <p className="book-info-sm">
             © 2023 Landeshauptstadt Stuttgart | Straßen- und Wegenetz: <br />©

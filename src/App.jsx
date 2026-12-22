@@ -1,24 +1,26 @@
+import { Suspense, lazy } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import "@watergis/mapbox-gl-export/dist/mapbox-gl-export.css";
 
-import Home from "./pages/Home";
-import Methode from "./pages/Methode";
-import Wirkung from "./pages/Wirkung";
-import Wiki from "./pages/Wiki";
-import Info from "./pages/Info";
-import Contact from "./pages/Contact";
+const Home = lazy(() => import("./pages/Home"));
+const Methode = lazy(() => import("./pages/Methode"));
+const Wirkung = lazy(() => import("./pages/Wirkung"));
+const Wiki = lazy(() => import("./pages/Wiki"));
+const Info = lazy(() => import("./pages/Info"));
+const Contact = lazy(() => import("./pages/Contact"));
 
 export default function App() {
   return (
     <Router>
-      <Routes>
-        <Route exact path="/" element={<Home />} />
-        <Route exact path="/methode" element={<Methode />} />
-        <Route exact path="/wirkungsmodellierung" element={<Wirkung />} />
-        <Route exact path="/wiki" element={<Wiki />} />
-        <Route exact path="/info" element={<Info />} />
-        <Route exact path="/kontact" element={<Contact />} />
-      </Routes>
+      <Suspense fallback={null}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/methode" element={<Methode />} />
+          <Route path="/wirkungsmodellierung" element={<Wirkung />} />
+          <Route path="/wiki" element={<Wiki />} />
+          <Route path="/info" element={<Info />} />
+          <Route path="/kontact" element={<Contact />} />
+        </Routes>
+      </Suspense>
     </Router>
   );
 }

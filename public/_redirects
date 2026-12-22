@@ -1,2 +1,5 @@
 # Ensure PDF is served as static file (must appear before any SPA catch-all)
 /Methodology.pdf  /Methodology.pdf  200
+
+# Client-side routes; existing files take precedence
+/*  /index.html  200

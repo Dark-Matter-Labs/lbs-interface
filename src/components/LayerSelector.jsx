@@ -1,229 +1,127 @@
-import { Fragment } from "react";
-import { Transition, Switch } from "@headlessui/react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
+import classNames from "../lib/classNames";
+import Toggle from "./Toggle";
 
-function classNames(...classes) {
-  return classes.filter(Boolean).join(" ");
+function Section({ title, className, children }) {
+  return (
+    <div
+      className={classNames(
+        "bg-dark-wood-800 px-2 py-2 rounded-[10px]",
+        className,
+      )}
+    >
+      <span className="text-center book-info-sm uppercase text-dark-wood-300">
+        {title}
+      </span>
+      <hr className="border-1 border-white" />
+      {children}
+    </div>
+  );
 }
 
-export default function LayerSelector({
-  raster,
-  setRaster,
-  topo,
-  setTopo,
-  cityTrees,
-  muniTrees,
-  setMuniTrees,
-  greenspace,
-  setGreenspace,
-  setCityTrees,
-  aIndex,
-  neighbors,
-  popDen,
-  setPopDen,
-  setNeighbors,
-}) {
-  const { t } = useTranslation();
+Section.propTypes = {
+  title: PropTypes.string,
+  className: PropTypes.string,
+  children: PropTypes.node,
+};
+
+function LayerButton({ label, active, onClick, narrow = false }) {
   return (
-    <Transition.Root
-      show={true}
-      as={Fragment}
-      className="mt-[8.5rem] justify-self-end z-10 mr-2"
-    >
-      <Transition.Child
-        enter="transform transition ease-in-out duration-500 sm:duration-700"
-        enterFrom="translate-x-full"
-        enterTo="translate-x-0"
-        leave="transform transition ease-in-out duration-500 sm:duration-700"
-        leaveFrom="translate-x-0"
-        leaveTo="translate-x-full"
+    <div className="flex justify-between items-center my-2">
+      <span
+        className={classNames(
+          "text-green-600 book-info-sm",
+          narrow && "max-w-[20px]",
+        )}
       >
-        <div className=" mx-10 ">
-          <div className="bg-dark-wood-800 px-2 py-2 rounded-[10px] my-4">
-            <span className="text-center book-info-sm uppercase text-dark-wood-300">
-              {t(`filter.background`)}
+        {label}
+      </span>
+      <button
+        type="button"
+        aria-label={label}
+        aria-pressed={active}
+        onClick={onClick}
+        className={classNames(
+          active ? "bg-green-600" : "bg-dark-wood-700",
+          "bold-intro-sm inline-flex justify-center rounded-full border border-transparent  py-4 px-4 border-white ml-2",
+        )}
+      />
+    </div>
+  );
+}
+
+LayerButton.propTypes = {
+  label: PropTypes.string,
+  active: PropTypes.bool,
+  onClick: PropTypes.func,
+  narrow: PropTypes.bool,
+};
+
+export default function LayerSelector({ layers, toggleLayer }) {
+  const { t } = useTranslation();
+  const button = (key) => ({
+    active: layers[key],
+    onClick: () => toggleLayer(key),
+  });
+
+  return (
+    <div className="mt-[8.5rem] justify-self-end z-10 mr-2">
+      <div className="mx-10">
+        <Section title={t("filter.background")} className="my-4">
+          <LayerButton label="Raster" {...button("raster")} />
+          <div className="flex justify-between my-2">
+            <span className="text-white book-info-sm">
+              {t("filter.simple")} / <br />
+              <span className="text-green-600">{t("filter.satellite")}</span>
             </span>
-            <hr className="border-1 border-white" />
-            <div className="flex justify-between items-center my-2">
-              <span className="text-green-600 book-info-sm">Raster</span>
-              <button
-                type="button"
-                onClick={() => {
-                  setRaster(!raster);
-                }}
-                className={classNames(
-                  raster ? "bg-green-600" : "bg-dark-wood-700",
-                  "bold-intro-sm inline-flex justify-center rounded-full border border-transparent  py-4 px-4 border-white ml-2",
-                )}
-              >
-                {" "}
-              </button>
-            </div>
-
-            <div className="flex justify-between my-2">
-              <span className="text-white book-info-sm">
-                {t(`filter.simple`)} / <br />
-                <span className="text-green-600">{t(`filter.satellite`)}</span>
-              </span>
-              <Switch
-                checked={topo}
-                onChange={setTopo}
-                className={classNames(
-                  topo ? "bg-green-600" : "bg-gray-200",
-                  "justify-self-end relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2",
-                )}
-              >
-                <span className="sr-only">Use setting</span>
-                <span
-                  aria-hidden="true"
-                  className={classNames(
-                    topo ? "translate-x-5" : "translate-x-0",
-                    "pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out",
-                  )}
-                />
-              </Switch>
-            </div>
+            <Toggle
+              checked={layers.topo}
+              onChange={() => toggleLayer("topo")}
+              label={t("filter.satellite")}
+            />
           </div>
+        </Section>
 
-          <div className="bg-dark-wood-800 px-2 py-2 rounded-[10px] my-4 ">
-            <span className="text-center book-info-sm uppercase text-dark-wood-300">
-              {t(`filter.tree_layer`)}
-            </span>
-            <hr className="border-1 border-white" />
-            <div className="flex justify-between items-center my-2">
-              <span className="text-green-600 book-info-sm max-w-[20px]">
-                {t(`filter.state_trees`)}
-              </span>
+        <Section title={t("filter.tree_layer")} className="my-4">
+          <LayerButton
+            label={t("filter.state_trees")}
+            {...button("cityTrees")}
+            narrow
+          />
+          <LayerButton
+            label={t("filter.city_trees")}
+            {...button("muniTrees")}
+            narrow
+          />
+          <LayerButton
+            label={t("filter.greenspace")}
+            {...button("greenspace")}
+          />
+        </Section>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setCityTrees(!cityTrees);
-                }}
-                className={classNames(
-                  cityTrees ? "bg-green-600" : "bg-dark-wood-700",
-                  "bold-intro-sm inline-flex justify-center rounded-full border border-transparent  py-4 px-4 border-white ml-2 justify-self-end",
-                )}
-              >
-                {" "}
-              </button>
-            </div>
-            <div className="flex justify-between items-center my-2">
-              <span className="text-green-600 book-info-sm max-w-[20px]">
-                {t(`filter.city_trees`)}
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setMuniTrees(!muniTrees);
-                }}
-                className={classNames(
-                  muniTrees ? "bg-green-600" : "bg-dark-wood-700",
-                  "bold-intro-sm inline-flex justify-center rounded-full border border-transparent  py-4 px-4 border-white ml-2 justify-self-end",
-                )}
-              >
-                {" "}
-              </button>
-            </div>
-            <div className="flex justify-between items-center my-2">
-              <span className="text-green-600 book-info-sm">
-                {t(`filter.greenspace`)}
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setGreenspace(!greenspace);
-                }}
-                className={classNames(
-                  greenspace ? "bg-green-600" : "bg-dark-wood-700",
-                  "bold-intro-sm inline-flex justify-center rounded-full border border-transparent  py-4 px-4 border-white ml-2 justify-self-end",
-                )}
-              >
-                {" "}
-              </button>
-            </div>
+        <Section title={t("filter.additional")}>
+          <LayerButton label={t("filter.city")} {...button("neighbors")} />
+          <LayerButton
+            label={t("filter.population_density")}
+            {...button("popDen")}
+          />
+        </Section>
+
+        {layers.popDen && (
+          <div className="bg-white border-2 border-dark-wood-300 px-2 py-4 rounded-[10px] mt-2">
+            <p className="medium-info-sm text-dark-wood-800">
+              {t("filter.key")}
+            </p>
+            <div className="ml-4 mt-4 rounded-[10px] w-28 h-4 py-2 px-10 bg-gradient-to-r from-[#EDF8FB] via-[#95A2CD] to-[#810f7b]"></div>
           </div>
-
-          <div className="bg-dark-wood-800 px-2 py-2 rounded-[10px]">
-            <span className="text-center book-info-sm uppercase text-dark-wood-300">
-              {t(`filter.additional`)}
-            </span>
-            <hr className="border-1 border-white" />
-            <div className="flex justify-between items-center my-2">
-              <span className="text-green-600 book-info-sm">
-                {" "}
-                {t(`filter.city`)}
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setNeighbors(!neighbors);
-                }}
-                className={classNames(
-                  neighbors ? "bg-green-600" : "bg-dark-wood-700",
-                  "bold-intro-sm inline-flex justify-center rounded-full border border-transparent  py-4 px-4 border-white ml-2",
-                )}
-              >
-                {" "}
-              </button>
-            </div>
-            <div className="flex justify-between items-center my-2">
-              <span className="text-green-600 book-info-sm">
-                {t(`filter.population_density`)}
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setPopDen(!popDen);
-                }}
-                className={classNames(
-                  popDen ? "bg-green-600" : "bg-dark-wood-700",
-                  "bold-intro-sm inline-flex justify-center rounded-full border border-transparent  py-4 px-4 border-white ml-2",
-                )}
-              >
-                {" "}
-              </button>
-            </div>
-          </div>
-          {aIndex && (
-            <div className="bg-white border-2 border-dark-wood-300 px-2 py-4 rounded-[10px] mt-2">
-              <p className="medium-info-sm text-dark-wood-800">
-                {t(`filter.key`)}
-              </p>
-              <div className="ml-4 mt-4 rounded-[10px] w-28 h-4 py-2 px-10 bg-gradient-to-r from-[#2DC4B2] via-[#669EC4] to-[#AA5E79]"></div>
-            </div>
-          )}
-
-          {popDen && (
-            <div className="bg-white border-2 border-dark-wood-300 px-2 py-4 rounded-[10px] mt-2">
-              <p className="medium-info-sm text-dark-wood-800">
-                {t(`filter.key`)}
-              </p>
-              <div className="ml-4 mt-4 rounded-[10px] w-28 h-4 py-2 px-10 bg-gradient-to-r from-[#EDF8FB] via-[#95A2CD] to-[#810f7b]"></div>
-            </div>
-          )}
-        </div>
-      </Transition.Child>
-    </Transition.Root>
+        )}
+      </div>
+    </div>
   );
 }
 
 LayerSelector.propTypes = {
-  raster: PropTypes.bool,
-  setRaster: PropTypes.func,
-  topo: PropTypes.bool,
-  setTopo: PropTypes.func,
-  cityTrees: PropTypes.bool,
-  muniTrees: PropTypes.bool,
-  setMuniTrees: PropTypes.func,
-  greenspace: PropTypes.bool,
-  setGreenspace: PropTypes.func,
-  setCityTrees: PropTypes.func,
-  aIndex: PropTypes.bool,
-  setAIndex: PropTypes.func,
-  neighbors: PropTypes.bool,
-  setNeighbors: PropTypes.func,
-  popDen: PropTypes.bool,
-  setPopDen: PropTypes.func,
+  layers: PropTypes.objectOf(PropTypes.bool).isRequired,
+  toggleLayer: PropTypes.func.isRequired,
 };

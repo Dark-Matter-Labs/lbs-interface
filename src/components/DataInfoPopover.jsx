@@ -9,7 +9,7 @@ export default function DataInfoPopover({ description }) {
         <PopoverButton className="inline-flex items-center ">
           <img
             src={infoIcon}
-            aria-hidden="true"
+            alt="Info"
             className="h-5 w-5 text-dark-wood-400"
           />
         </PopoverButton>

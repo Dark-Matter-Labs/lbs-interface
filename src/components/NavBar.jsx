@@ -4,14 +4,25 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import LangSwitcher from "./LangSwitcher";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
+import classNames from "../lib/classNames";
 import logo from "../assets/lbs-logo.svg";
 
-function classNames(...classes) {
-  return classes.filter(Boolean).join(" ");
-}
+const NAV_ITEMS = [
+  { id: "home", to: "/", label: "nav.about" },
+  { id: "method", to: "/methode", label: "nav.method" },
+  { id: "wirkung", to: "/wirkungsmodellierung", label: "nav.model" },
+  { id: "wiki", to: "/wiki", text: "Wiki" },
+  { id: "info", to: "/info", text: "Info" },
+  { id: "contact", to: "/kontact", label: "nav.contact" },
+];
 
-export default function NavBar(props) {
+export default function NavBar({ current }) {
   const { t } = useTranslation();
+  const items = NAV_ITEMS.map(({ label, text, ...item }) => ({
+    ...item,
+    text: text ?? t(label),
+  }));
+
   return (
     <>
       <Disclosure as="nav" className="bg-white border sticky top-0 z-50 ">
@@ -49,68 +60,19 @@ export default function NavBar(props) {
                     </Link>
                   </div>
                   <div className="hidden sm:flex sm:space-x-8">
-                    <span
-                      className={classNames(
-                        props.current === "home"
-                          ? "border-green-600 text-green-600"
-                          : "border-transparent text-gray-500",
-                        "medium-intro-sm inline-flex items-center border-b-2 px-1 pt-1 uppercase",
-                      )}
-                    >
-                      <Link to="/">{t(`nav.about`)}</Link>
-                    </span>
-
-                    <span
-                      className={classNames(
-                        props.current === "method"
-                          ? "border-green-600 text-green-600"
-                          : "border-transparent text-gray-500",
-                        "medium-intro-sm inline-flex items-center border-b-2 px-1 pt-1 uppercase",
-                      )}
-                    >
-                      <Link to="/methode">{t(`nav.method`)}</Link>
-                    </span>
-
-                    <span
-                      className={classNames(
-                        props.current === "wirkung"
-                          ? "border-green-600 text-green-600"
-                          : "border-transparent text-gray-500",
-                        "medium-intro-sm inline-flex items-center border-b-2 px-1 pt-1 uppercase",
-                      )}
-                    >
-                      <Link to="/wirkungsmodellierung">{t(`nav.model`)}</Link>
-                    </span>
-                    <span
-                      className={classNames(
-                        props.current === "wiki"
-                          ? "border-green-600 text-green-600"
-                          : "border-transparent text-gray-500",
-                        "medium-intro-sm inline-flex items-center border-b-2 px-1 pt-1",
-                      )}
-                    >
-                      <Link to="/wiki">WIKI</Link>
-                    </span>
-                    <span
-                      className={classNames(
-                        props.current === "info"
-                          ? "border-green-600 text-green-600"
-                          : "border-transparent text-gray-500",
-                        "medium-intro-sm inline-flex items-center border-b-2 px-1 pt-1",
-                      )}
-                    >
-                      <Link to="/info">INFO</Link>
-                    </span>
-                    <span
-                      className={classNames(
-                        props.current === "contact"
-                          ? "border-green-600 text-green-600"
-                          : "border-transparent text-gray-500",
-                        "medium-intro-sm inline-flex items-center border-b-2 px-1 pt-1 uppercase",
-                      )}
-                    >
-                      <Link to="/kontact">{t(`nav.contact`)}</Link>
-                    </span>
+                    {items.map(({ id, to, text }) => (
+                      <span
+                        key={id}
+                        className={classNames(
+                          current === id
+                            ? "border-green-600 text-green-600"
+                            : "border-transparent text-gray-500",
+                          "medium-intro-sm inline-flex items-center border-b-2 px-1 pt-1 uppercase",
+                        )}
+                      >
+                        <Link to={to}>{text}</Link>
+                      </span>
+                    ))}
                     <span className="inline-flex items-center border-b-2 px-1 pt-1">
                       <LangSwitcher />
                     </span>
@@ -121,48 +83,16 @@ export default function NavBar(props) {
 
             <Disclosure.Panel className="sm:hidden">
               <div className="space-y-1 pt-2 pb-4">
-                <Disclosure.Button
-                  as="a"
-                  href="/"
-                  className="block border-l-4 border-transparent py-2 pl-3 pr-4 text-base font-medium text-gray-500 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-700"
-                >
-                  VORGEHENSWEISE
-                </Disclosure.Button>
-                <Disclosure.Button
-                  as="a"
-                  href="/methode"
-                  className="block border-l-4 border-transparent py-2 pl-3 pr-4 text-base font-medium text-gray-500 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-700"
-                >
-                  METHODE
-                </Disclosure.Button>
-                <Disclosure.Button
-                  as="a"
-                  href="/wirkungsmodellierung"
-                  className="block border-l-4 border-transparent py-2 pl-3 pr-4 text-base font-medium text-gray-500 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-700"
-                >
-                  WIRKUNGSMODELLIERUNG
-                </Disclosure.Button>
-                <Disclosure.Button
-                  as="a"
-                  href="/wiki"
-                  className="block border-l-4 border-transparent py-2 pl-3 pr-4 text-base font-medium text-gray-500 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-700"
-                >
-                  LBS WIKI
-                </Disclosure.Button>
-                <Disclosure.Button
-                  as="a"
-                  href="/info"
-                  className="block border-l-4 border-transparent py-2 pl-3 pr-4 text-base font-medium text-gray-500 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-700"
-                >
-                  INFO
-                </Disclosure.Button>
-                <Disclosure.Button
-                  as="a"
-                  href="/kontact"
-                  className="block border-l-4 border-transparent py-2 pl-3 pr-4 text-base font-medium text-gray-500 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-700"
-                >
-                  KONTAKT
-                </Disclosure.Button>
+                {items.map(({ id, to, text }) => (
+                  <Disclosure.Button
+                    key={id}
+                    as={Link}
+                    to={to}
+                    className="block border-l-4 border-transparent py-2 pl-3 pr-4 text-base font-medium uppercase text-gray-500 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-700"
+                  >
+                    {text}
+                  </Disclosure.Button>
+                ))}
               </div>
             </Disclosure.Panel>
           </>
@@ -174,5 +104,4 @@ export default function NavBar(props) {
 
 NavBar.propTypes = {
   current: PropTypes.string,
-  loggedIn: PropTypes.bool,
 };
